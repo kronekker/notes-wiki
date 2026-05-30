@@ -1,0 +1,21 @@
+site_name: Kells system notes wiki
+theme: readthedocs
+extra_css:
+  - css/custom.css
+
+nav:
+  - Home: index.md
+  - Overview: overview.md
+  - Service Management: installs/service-management.md
+  - Installations:
+    - Homepage: installs/homepage.md
+    - Nginx: installs/nginx.md
+    - Cloudflared: installs/cloudflared.md
+    - llama.cpp: installs/llama-cpp.md
+    - OpenWeb UI: installs/open-webui.md
+    - OpenRouter Vis: installs/openrouter-vis.md
+    - Hermes Agent: installs/hermes-agent.md
+    - Hermes Web UI: installs/hermes-webui.md
+    - Model Management: installs/model-management.md
+    - searxng: installs/searxng.md
+    - Notes Wiki: installs/wiki.md

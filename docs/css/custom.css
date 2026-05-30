@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+/* CSS Variables matching the template project */
+:root {
+  --bg-primary: #0b0f19;
+  --bg-secondary: #111827;
+  --bg-card: rgba(17, 24, 39, 0.75);
+  --bg-header: rgba(11, 15, 25, 0.85);
+
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+
+  /* Vibrant color accents */
+  --primary: #6366f1;
+  --primary-rgb: 99, 102, 241;
+  --primary-light: #a5b4fc;
+  --primary-lighter: #e0e7ff;
+  --primary-hover: #4f46e5;
+  --primary-glow: rgba(var(--primary-rgb), 0.25);
+
+  --accent: #06b6d4;
+  --accent-rgb: 6, 182, 212;
+  --accent-hover: #0891b2;
+  --accent-glow: rgba(var(--accent-rgb), 0.25);
+
+  --success: #10b981;
+  --success-rgb: 16, 185, 129;
+  --success-light: #6ee7b7;
+  --success-glow: rgba(var(--success-rgb), 0.2);
+
+  --warning: #f59e0b;
+  --warning-rgb: 245, 158, 11;
+  --warning-light: #fde047;
+  --warning-lighter: #fef3c7;
+  --warning-glow: rgba(var(--warning-rgb), 0.2);
+
+  --danger: #ef4444;
+  --danger-rgb: 239, 68, 68;
+  --danger-light: #fca5a5;
+  --danger-lighter: #fee2e2;
+  --danger-glow: rgba(var(--danger-rgb), 0.2);
+
+  --pink: #ec4899;
+  --pink-rgb: 236, 72, 153;
+
+  /* Glass and layout details */
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-focus: rgba(var(--primary-rgb), 0.4);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 20px rgba(var(--primary-rgb), 0.15);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius: 12px;
+}
+
+/* Global resets and body styling */
+body, .wy-body-for-nav {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animated Ambient Background gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(var(--primary-rgb), 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(var(--accent-rgb), 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(var(--pink-rgb), 0.03) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+  animation: bg-pulse 25s ease-in-out infinite alternate;
+}
+
+@keyframes bg-pulse {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(3%, 3%) scale(1.05);
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Sidebar Styling */
+.wy-nav-side {
+  background: var(--bg-secondary) !important;
+  border-right: 1px solid var(--glass-border) !important;
+}
+
+.wy-side-nav-search {
+  background: var(--bg-primary) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.wy-side-nav-search > a, .wy-side-nav-search .wy-dropdown > a {
+  color: var(--text-primary) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+}
+
+/* Sidebar Search Box */
+.wy-side-nav-search input[type="text"] {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-sans) !important;
+  padding: 0.5rem 0.75rem !important;
+  box-shadow: none !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.wy-side-nav-search input[type="text"]:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-glow) !important;
+}
+
+/* Navigation Links */
+.wy-menu-vertical a {
+  color: var(--text-secondary) !important;
+  font-family: var(--font-sans) !important;
+  transition: var(--transition-smooth) !important;
+  padding: 0.5rem 1.5rem !important;
+  background: transparent !important;
+}
+
+.wy-menu-vertical a:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--text-primary) !important;
+}
+
+.wy-menu-vertical li.current {
+  background: var(--bg-primary) !important;
+}
+
+.wy-menu-vertical li.current > a {
+  background: rgba(var(--primary-rgb), 0.15) !important;
+  color: var(--text-primary) !important;
+  border-right: 3px solid var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+.wy-menu-vertical li.toctree-l1.current > a {
+  border-right: 3px solid var(--accent) !important;
+  background: rgba(var(--accent-rgb), 0.1) !important;
+}
+
+.wy-menu-vertical li.on a, .wy-menu-vertical li.current li.current a {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Ensure active/current list items and nested submenus don't inherit light default backgrounds from readthedocs */
+.wy-menu-vertical li.current ul,
+.wy-menu-vertical li.current li,
+.wy-menu-vertical li.current li a,
+.wy-menu-vertical button.toctree-expand {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Mobile top navigation */
+.wy-nav-top {
+  background: var(--bg-secondary) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+}
+
+.wy-nav-top a {
+  color: var(--text-primary) !important;
+}
+
+/* Main Content Container and Wrapper */
+.wy-nav-content-wrap {
+  background: transparent !important;
+}
+
+.wy-nav-content {
+  background: var(--bg-card) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-premium) !important;
+  padding: 3rem !important;
+  max-width: 960px !important;
+  margin: 3rem auto !important;
+  color: var(--text-primary) !important;
+  transition: var(--transition-smooth) !important;
+}
+
+@media (max-width: 768px) {
+  .wy-nav-content {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 1.5rem !important;
+    background: var(--bg-primary) !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+h1 {
+  font-size: 2.5rem !important;
+  font-weight: 800 !important;
+  margin-top: 0 !important;
+  margin-bottom: 2rem !important;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  border-bottom: none !important;
+}
+
+h2 {
+  font-size: 1.65rem !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1.25rem !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  padding-bottom: 0.5rem !important;
+}
+
+h3 {
+  font-size: 1.25rem !important;
+  margin-top: 2rem !important;
+  margin-bottom: 1rem !important;
+}
+
+p, li, dd {
+  color: var(--text-secondary) !important;
+  line-height: 1.7 !important;
+  font-size: 0.95rem !important;
+}
+
+li {
+  margin-bottom: 0.5rem !important;
+}
+
+a {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+  transition: var(--transition-smooth) !important;
+}
+
+a:hover {
+  color: var(--accent-hover) !important;
+}
+
+/* Code and syntax highlighting block updates */
+.rst-content pre.literal-block, 
+.rst-content div[class^="highlight"] pre, 
+.rst-content code {
+  font-family: var(--font-mono) !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+}
+
+.rst-content code {
+  padding: 0.2rem 0.4rem !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  font-size: 0.9em !important;
+}
+
+.rst-content pre code {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 0.9em !important;
+}
+
+/* Custom Scrollbars for pre blocks */
+pre::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+pre::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+pre::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Table overrides to look super premium */
+.rst-content table.docutils {
+  background: rgba(17, 24, 39, 0.4) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 10px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  margin-bottom: 2rem !important;
+}
+
+.rst-content table.docutils th {
+  background: rgba(var(--primary-rgb), 0.12) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  border-left: none !important;
+  border-right: none !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  padding: 0.85rem 1.15rem !important;
+}
+
+.rst-content table.docutils td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  border-left: none !important;
+  border-right: none !important;
+  color: var(--text-secondary) !important;
+  padding: 0.85rem 1.15rem !important;
+}
+
+.rst-content table.docutils tr td,
+.rst-content table.docutils tr:nth-child(even) td,
+.rst-content table.docutils tr:nth-child(odd) td,
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td,
+.wy-table-backed,
+.wy-table-odd td,
+.wy-table-striped tr:nth-child(2n-1) td,
+.rst-content table.docutils tr,
+.rst-content table.docutils tr:nth-child(even),
+.rst-content table.docutils tr:nth-child(odd),
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1),
+.wy-table-backed tr,
+.wy-table-odd,
+.wy-table-striped tr,
+.wy-table-striped tr:nth-child(2n-1),
+.wy-table-striped tr:nth-child(even) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.rst-content table.docutils tr:last-child td {
+  border-bottom: none !important;
+}
+
+.rst-content table.docutils tr:hover td {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Custom Admonition styling (e.g. Important, Note, Warning alerts) */
+.rst-content .admonition {
+  background: rgba(var(--primary-rgb), 0.08) !important;
+  border: 1px solid rgba(var(--primary-rgb), 0.2) !important;
+  border-left: 4px solid var(--primary) !important;
+  border-radius: 8px !important;
+  padding: 1rem 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.rst-content .admonition.warning {
+  background: rgba(var(--warning-rgb), 0.08) !important;
+  border: 1px solid rgba(var(--warning-rgb), 0.2) !important;
+  border-left: 4px solid var(--warning) !important;
+}
+
+.rst-content .admonition.danger, 
+.rst-content .admonition.caution {
+  background: rgba(var(--danger-rgb), 0.08) !important;
+  border: 1px solid rgba(var(--danger-rgb), 0.2) !important;
+  border-left: 4px solid var(--danger) !important;
+}
+
+.rst-content .admonition.note, 
+.rst-content .admonition.info {
+  background: rgba(var(--accent-rgb), 0.08) !important;
+  border: 1px solid rgba(var(--accent-rgb), 0.2) !important;
+  border-left: 4px solid var(--accent) !important;
+}
+
+.rst-content .admonition-title {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  background: transparent !important;
+  margin: 0 0 0.5rem 0 !important;
+  padding: 0 !important;
+  text-transform: uppercase !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Footer Navigation and Buttons */
+.rst-footer-buttons {
+  border-top: 1px solid var(--glass-border) !important;
+  padding-top: 2rem !important;
+  margin-top: 2rem !important;
+}
+
+.rst-footer-buttons a.btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 8px !important;
+  padding: 0.6rem 1.2rem !important;
+  transition: var(--transition-smooth) !important;
+}
+
+.rst-footer-buttons a.btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+footer {
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+}
